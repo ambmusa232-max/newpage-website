@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management Information System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="fixed top-4 left-4 z-50 md:hidden bg-blue-600 text-white p-3 rounded-lg">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar w-64 min-h-screen p-6">
+            <!-- Hospital Logo -->
+            <div class="logo-container text-center">
+                <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSBVli7mrx4SW2dnWCg8fenVOehPtbOy0gh0rRlJ0oNZ5DJAXtdkfxtw5fol9kAKOIWb1lStH8S4DFOAI_AHGq7ajLu_CflUR9YrKP3EyQp" alt=" " class="mx-auto mb-3 rounded-lg">
+                <h2 class="text-white text-xl font-bold">Connaught HMIS</h2>
+                <p class="text-gray-300 text-sm">Hospital Management Information System</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="space-y-2">
+                <div class="sidebar-item active p-3 rounded-lg cursor-pointer text-white" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="patients">
+                    <i class="fas fa-user-injured mr-3"></i>Patients
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="doctors">
+                    <i class="fas fa-user-md mr-3"></i>Doctors
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="appointments">
+                    <i class="fas fa-calendar-alt mr-3"></i>Appointments
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="inventory">
+                    <i class="fas fa-boxes mr-3"></i>Inventory
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="billing">
+                    <i class="fas fa-receipt mr-3"></i>Billing
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="analytics">
+                    <i class="fas fa-chart-line mr-3"></i>Analytics
+                </div>
+                <div class="sidebar-item p-3 rounded-lg cursor-pointer text-white" data-section="reports">
+                    <i class="fas fa-chart-bar mr-3"></i>Reports
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-6">
+            <div class="main-content p-8 ml-0 md:ml-0">
+                
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="section">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-800">Dashboard</h1>
+                            <p class="text-gray-600">Welcome to Connaught Hospital Management Information System</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-600">Today's Date</p>
+                            <p class="text-lg font-semibold" id="currentDate"></p>
+                        </div>
+                    </div>
+
+                    <!-- Hospital Overview Image -->
+                    <div class="mb-8">                        
+                        <img src="1691000247208.jpg" alt=" " class="w-full rounded-lg shadow-lg">
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="stat-card p-6 text-white relative">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Total Patients</p>
+                                    <p class="text-3xl font-bold" id="totalPatients">0</p>
+                                </div>
+                                <i class="fas fa-users text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card p-6 text-white relative">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Active Doctors</p>
+                                    <p class="text-3xl font-bold" id="totalDoctors">0</p>
+                                </div>
+                                <i class="fas fa-user-md text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card p-6 text-white relative">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Today's Appointments</p>
+                                    <p class="text-3xl font-bold" id="todayAppointments">0</p>
+                                </div>
+                                <i class="fas fa-calendar-check text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card p-6 text-white relative">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Revenue Today</p>
+                                    <p class="text-3xl font-bold">Le0.00</p>
+                                </div>
+                                <i class="fas fa-dollar-sign text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="form-section">
+                        <h3 class="text-xl font-bold mb-4">Quick Actions</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <button class="btn-primary p-4 text-center" onclick="switchSection('patients')">
+                                <i class="fas fa-plus mr-2"></i>Register New Patient
+                            </button>
+                            <button class="btn-primary p-4 text-center" onclick="switchSection('appointments')">
+                                <i class="fas fa-calendar-plus mr-2"></i>Schedule Appointment
+                            </button>
+                            <button class="btn-primary p-4 text-center" onclick="switchSection('inventory')">
+                                <i class="fas fa-box mr-2"></i>Add Inventory Item
+                            </button>
+                            <button class="btn-primary p-4 text-center" onclick="switchSection('billing')">
+                                <i class="fas fa-file-invoice mr-2"></i>Generate Bill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">Recent Activities</h3>
+                        </div>
+                        <div class="p-4">
+                            <div class="table-row p-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold">Tamba Kenneh registered as new patient</p>
+                                    <p class="text-sm text-gray-600">2 hours ago</p>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">New Patient</span>
+                            </div>
+                            <div class="table-row p-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold">Dr. Samura completed consultation</p>
+                                    <p class="text-sm text-gray-600">3 hours ago</p>
+                                </div>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Consultation</span>
+                            </div>
+                            <div class="table-row p-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold">Low stock alert: Paracetamol</p>
+                                    <p class="text-sm text-gray-600">4 hours ago</p>
+                                </div>
+                                <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">Inventory Alert</span>
+                            </div>
+                            <div class="table-row p-3 flex justify-between items-center">
+                                <div>
+                                    <p class="font-semibold">Payment received from Mr. Alpha Khan</p>
+                                    <p class="text-sm text-gray-600">5 hours ago</p>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">Payment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patients Section -->
+                <div id="patients" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Patient Management</h1>
+                        <button class="btn-primary" onclick="openModal('patientModal')">
+                            <i class="fas fa-plus mr-2"></i>Add New Patient
+                        </button>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="form-section">
+                        <div class="search-container">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="patientSearch" class="input-field search-field" placeholder="Search patients by name, ID, or phone number...">
+                        </div>
+                    </div>
+
+                    <!-- Patients Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">All Patients</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="p-4 text-left">Patient ID</th>
+                                        <th class="p-4 text-left">Name</th>
+                                        <th class="p-4 text-left">Date of Birth</th>
+                                        <th class="p-4 text-left">Gender</th>
+                                        <th class="p-4 text-left">Phone</th>
+                                        <th class="p-4 text-left">Address</th>
+                                        <th class="p-4 text-left">Last Visit</th>
+                                        <th class="p-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTableBody">
+                                    <!-- Patient rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctors Section -->
+                <div id="doctors" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Doctor Management</h1>
+                        <button class="btn-primary" onclick="openModal('doctorModal')">
+                            <i class="fas fa-plus mr-2"></i>Add New Doctor
+                        </button>
+                    </div>
+
+                    <!-- Doctor Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" id="doctorsGrid">
+                        <!-- Doctor cards will be inserted here -->
+                    </div>
+
+                    <!-- Doctors Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">All Doctors</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="p-4 text-left">Doctor ID</th>
+                                        <th class="p-4 text-left">Name</th>
+                                        <th class="p-4 text-left">Specialization</th>
+                                        <th class="p-4 text-left">Experience</th>
+                                        <th class="p-4 text-left">Phone</th>
+                                        <th class="p-4 text-left">Email</th>
+                                        <th class="p-4 text-left">License Number</th>
+                                        <th class="p-4 text-left">Status</th>
+                                        <th class="p-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="doctorsTableBody">
+                                    <!-- Doctor rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appointments Section -->
+                <div id="appointments" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Appointment Management</h1>
+                        <button class="btn-primary" onclick="openModal('appointmentModal')">
+                            <i class="fas fa-plus mr-2"></i>Schedule Appointment
+                        </button>
+                    </div>
+                     <!-- Filter Options -->
+                    <div class="form-section">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Filter by Date</label>
+                                <input type="date" id="appointmentDateFilter" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Filter by Doctor</label>
+                                <select id="appointmentDoctorFilter" class="input-field">
+                                    <option value="">All Doctors</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Filter by Status</label>
+                                <select id="appointmentStatusFilter" class="input-field">
+                                    <option value="">All Status</option>
+                                    <option value="scheduled">Scheduled</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button class="btn-secondary w-full" onclick="filterAppointments()">
+                                    <i class="fas fa-filter mr-2"></i>Apply Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">All Appointments</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="p-4 text-left">Appointment ID</th>
+                                        <th class="p-4 text-left">Patient Name</th>
+                                        <th class="p-4 text-left">Doctor</th>
+                                        <th class="p-4 text-left">Date</th>
+                                        <th class="p-4 text-left">Time</th>
+                                        <th class="p-4 text-left">Status</th>
+                                        <th class="p-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody">
+                                    <!-- Appointment rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Section -->
+                <div id="inventory" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Inventory Management</h1>
+                        <button class="btn-primary" onclick="openModal('inventoryModal')">
+                            <i class="fas fa-plus mr-2" aria-hidden="true"></i>Add New Item
+                        </button>
+                    </div>
+
+                    <!-- Inventory Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="stat-card p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Total Items</p>
+                                    <p class="text-3xl font-bold" id="totalInventoryItems">0</p>
+                                </div>
+                                <i class="fas fa-boxes text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card-warning p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Low Stock Items</p>
+                                    <p class="text-3xl font-bold" id="lowStockItems">0</p>
+                                </div>
+                                <i class="fas fa-exclamation-triangle text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card-danger p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Out of Stock</p>
+                                    <p class="text-3xl font-bold" id="outOfStockItems">0</p>
+                                </div>
+                                <i class="fas fa-times-circle text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card-success p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-white/80">Total Value</p>
+                                    <p class="text-3xl font-bold" id="totalInventoryValue">Le0</p>
+                                </div>
+                                <i class="fas fa-dollar-sign text-4xl text-white/50"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="form-section">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="search-container">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" id="inventorySearch" class="input-field search-field" placeholder="Search inventory items...">
+                            </div>
+                            <div>
+                                <select id="inventoryCategoryFilter" class="input-field">
+                                    <option value="">All Categories</option>
+                                    <option value="medication">Medication</option>
+                                    <option value="equipment">Equipment</option>
+                                    <option value="supplies">Supplies</option>
+                                </select>
+                            </div>
+                            <div>
+                                <select id="inventoryStatusFilter" class="input-field">
+                                    <option value="">All Status</option>
+                                    <option value="in-stock">In Stock</option>
+                                    <option value="low-stock">Low Stock</option>
+                                    <option value="out-of-stock">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">Inventory Items</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="p-4 text-left">Item ID</th>
+                                        <th class="p-4 text-left">Name</th>
+                                        <th class="p-4 text-left">Category</th>
+                                        <th class="p-4 text-left">Current Stock</th>
+                                        <th class="p-4 text-left">Min. Required</th>
+                                        <th class="p-4 text-left">Unit Price</th>
+                                        <th class="p-4 text-left">Supplier</th>
+                                        <th class="p-4 text-left">Purchase Date</th>
+                                        <th class="p-4 text-left">Expiry Date</th>
+                                        <th class="p-4 text-left">Status</th>
+                                        <th class="p-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                    <!-- Inventory rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analytics" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Analytics</h1>
+                        <div class="space-x-2">
+                            <button class="btn-secondary" onclick="refreshAnalytics()">
+                                <i class="fas fa-sync-alt mr-2"></i>Refresh Data
+                            </button>
+                            <button class="btn-primary" onclick="exportAnalytics()">
+                                <i class="fas fa-download mr-2"></i>Export Analytics
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Key Performance Indicators -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Patient Growth Rate</h3>
+                            <p class="text-3xl font-bold">0%</p>
+                            <p class="text-white/80 text-sm">Compared to last month</p>
+                        </div>
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Average Treatment Cost</h3>
+                            <p class="text-3xl font-bold">Le0</p>
+                            <p class="text-white/80 text-sm">Per patient visit</p>
+                        </div>
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Doctor Utilization</h3>
+                            <p class="text-3xl font-bold">0%</p>
+                            <p class="text-white/80 text-sm">Average availability</p>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Patient Demographics</h3>
+                            <div class="chart-container">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/af312caf-dc3d-4d04-ab0a-056c19afb4c1.png" alt="Pie chart showing patient demographics breakdown by age groups, gender distribution, and medical conditions with colorful segments" class="w-full rounded-lg">
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Revenue Trends (0 Months)</h3>
+                            <div class="chart-container">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fb0b68b7-0175-48f1-944d-847398fb93e5.png" alt="Line chart displaying revenue trends over 6 months with multiple lines showing different revenue streams and growth patterns" class="w-full rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Appointment Distribution by Time</h3>
+                            <div class="chart-container">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/092e1abc-c85e-41c7-b799-2d77dc4bd2cf.png" alt="Bar chart showing appointment distribution throughout the day with peak hours highlighted in different colors" class="w-full rounded-lg">
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Department Workload</h3>
+                            <div class="chart-container">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d6581fbe-cc1b-4bf6-bbeb-4d38ac8ad0d7.png" alt="Horizontal bar chart displaying workload distribution across hospital departments with varying bar lengths and colors" class="w-full rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analytics Tables -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h3 class="text-lg font-bold">Top Performing Doctors</h3>
+                            </div>
+                            <div class="p-4">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Dr. Sewa Samura</p>
+                                            <p class="text-sm text-gray-600">Cardiology</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-blue-600">0%</p>
+                                            <p class="text-sm text-gray-600">Patient Satisfaction</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Dr. Musa Samura</p>
+                                            <p class="text-sm text-gray-600">Neurology</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-blue-600">0%</p>
+                                            <p class="text-sm text-gray-600">Patient Satisfaction</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Dr. Moses S Kargob</p>
+                                            <p class="text-sm text-gray-600">Pediatrics</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-blue-600">0%</p>
+                                            <p class="text-sm text-gray-600">Patient Satisfaction</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h3 class="text-lg font-bold">Critical Metrics</h3>
+                            </div>
+                            <div class="p-4">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Average Wait Time</p>
+                                            <p class="text-sm text-gray-600">Patient Experience</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-green-600">10 min</p>
+                                            <p class="text-sm text-gray-600">Target:<15 min</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Bed Occupancy Rate</p>
+                                            <p class="text-sm text-gray-600">Capacity Management</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-yellow-600">0%</p>
+                                            <p class="text-sm text-gray-600">Optimal: 0-0%</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                                        <div>
+                                            <p class="font-semibold">Treatment Success Rate</p>
+                                            <p class="text-sm text-gray-600">Quality of Care</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-blue-600">0%</p>
+                                            <p class="text-sm text-gray-600">Industry Avg: 0%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Billing Section -->
+                <div id="billing" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Billing & Payments</h1>
+                        <button class="btn-primary" onclick="openModal('billingModal')">
+                            <i class="fas fa-plus mr-2"></i>Create New Bill
+                        </button>
+                    </div>
+
+                    <!-- Billing Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Today's Revenue</h3>
+                            <p class="text-3xl font-bold">Le0,00</p>
+                            <p class="text-white/80 text-sm">+0% from yesterday</p>
+                        </div>
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Pending Payments</h3>
+                            <p class="text-3xl font-bold">Le0,00</p>
+                            <p class="text-white/80 text-sm">8 invoices pending</p>
+                        </div>
+                        <div class="stat-card p-6 text-white">
+                            <h3 class="text-lg font-semibold mb-2">Monthly Total</h3>
+                            <p class="text-3xl font-bold">Le0,00</p>
+                            <p class="text-white/80 text-sm">+0% from last month</p>
+                        </div>
+                    </div>
+
+                    <!-- Bills Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="text-lg font-bold">Recent Bills</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="p-4 text-left">Bill ID</th>
+                                        <th class="p-4 text-left">Patient Name</th>
+                                        <th class="p-4 text-left">Services</th>
+                                        <th class="p-4 text-left">Amount</th>
+                                        <th class="p-4 text-left">Date</th>
+                                        <th class="p-4 text-left">Status</th>
+                                        <th class="p-4 text-left">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billingTableBody">
+                                    <!-- Billing rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reports" class="section section-hidden">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800">Reports & Analytics</h1>
+                        <button class="btn-primary" onclick="generateReport()">
+                            <i class="fas fa-download mr-2"></i>Export Report
+                        </button>
+                    </div>
+
+                    <!-- Report Charts -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Patient Registrations (Monthly)</h3>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/691db5e6-7264-4499-923e-c679c43c815f.png" alt="Line chart showing monthly patient registration trends with increasing growth over 12 months, blue gradient background" class="w-full rounded-lg">
+                        </div>
+                        <div class="form-section">
+                            <h3 class="text-lg font-bold mb-4">Revenue Analysis</h3>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c252de40-5977-4300-ae14-fc384006b603.png" alt="Bar chart displaying monthly revenue analysis with colorful bars showing financial performance across different departments" class="w-full rounded-lg">
+                        </div>
+                    </div>
+
+                    <!-- Department Statistics -->
+                    <div class="form-section">
+                        <h3 class="text-lg font-bold mb-4">Department Performance</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="text-center p-4 border rounded-lg">
+                                <i class="fas fa-heart text-red-500 text-3xl mb-2"></i>
+                                <h4 class="font-semibold">Cardiology</h4>
+                                <p class="text-2xl font-bold text-blue-600">0</p>
+                                <p class="text-sm text-gray-600">Patients this month</p>
+                            </div>
+                            <div class="text-center p-4 border rounded-lg">
+                                <i class="fas fa-brain text-purple-500 text-3xl mb-2"></i>
+                                <h4 class="font-semibold">Neurology</h4>
+                                <p class="text-2xl font-bold text-blue-600">0</p>
+                                <p class="text-sm text-gray-600">Patients this month</p>
+                            </div>
+                            <div class="text-center p-4 border rounded-lg">
+                                <i class="fas fa-bone text-orange-500 text-3xl mb-2"></i>
+                                <h4 class="font-semibold">Orthopedics</h4>
+                                <p class="text-2xl font-bold text-blue-600">0</p>
+                                <p class="text-sm text-gray-600">Patients this month</p>
+                            </div>
+                            <div class="text-center p-4 border rounded-lg">
+                                <i class="fas fa-stethoscope text-green-500 text-3xl mb-2"></i>
+                                <h4 class="font-semibold">General</h4>
+                                <p class="text-2xl font-bold text-blue-600">0</p>
+                                <p class="text-sm text-gray-600">Patients this month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Modal -->
+    <div id="patientModal" class="modal fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Add New Patient</h2>
+                <button onclick="closeModal('patientModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="patientForm">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" id="patientName" class="input-field" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Age</label>
+                            <input type="number" id="patientAge" class="input-field" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Gender</label>
+                            <select id="patientGender" class="input-field" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" id="patientPhone" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="patientEmail" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Address</label>
+                        <textarea id="patientAddress" class="input-field" rows="3"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Emergency Contact</label>
+                        <input type="tel" id="patientEmergencyContact" class="input-field">
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">Add Patient</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('patientModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Doctor Modal -->
+    <div id="doctorModal" class="modal fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Add New Doctor</h2>
+                <button onclick="closeModal('doctorModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="doctorForm">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" id="doctorName" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Specialization</label>
+                        <input type="text" id="doctorSpecialization" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Experience (Years)</label>
+                        <input type="number" id="doctorExperience" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" id="doctorPhone" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="doctorEmail" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">License Number</label>
+                        <input type="text" id="doctorLicense" class="input-field" required>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">Add Doctor</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('doctorModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Schedule Appointment</h2>
+                <button onclick="closeModal('appointmentModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="appointmentForm">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Patient</label>
+                        <select id="appointmentPatient" class="input-field" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Doctor</label>
+                        <select id="appointmentDoctor" class="input-field" required>
+                            <option value="">Select Doctor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Date</label>
+                        <input type="date" id="appointmentDate" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Time</label>
+                        <input type="time" id="appointmentTime" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Reason for Visit</label>
+                        <textarea id="appointmentReason" class="input-field" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">Schedule Appointment</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('appointmentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div id="inventoryModal" class="modal fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Add Inventory Item</h2>
+                <button onclick="closeModal('inventoryModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="inventoryForm">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Item Name</label>
+                        <input type="text" id="inventoryName" class="input-field" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Category</label>
+                            <select id="inventoryCategory" class="input-field" required>
+                                <option value="">Select Category</option>
+                                <option value="medication">Medication</option>
+                                <option value="equipment">Equipment</option>
+                                <option value="supplies">Supplies</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Current Stock</label>
+                            <input type="number" id="inventoryStock" class="input-field" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Minimum Required</label>
+                            <input type="number" id="inventoryMinStock" class="input-field" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Unit Price (Le)</label>
+                            <input type="number" id="inventoryPrice" class="input-field" step="0.01" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Supplier</label>
+                        <input type="text" id="inventorySupplier" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Expiry Date</label>
+                        <input type="date" id="inventoryExpiryDate" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Description</label>
+                        <textarea id="inventoryDescription" class="input-field" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">Add Item</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('inventoryModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Billing Modal -->
+    <div id="billingModal" class="modal fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Create New Bill</h2>
+                <button onclick="closeModal('billingModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="billingForm">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Patient</label>
+                        <select id="billingPatient" class="input-field" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Services</label>
+                        <textarea id="billingServices" class="input-field" rows="3" placeholder="List services provided..." required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Amount</label>
+                        <input type="number" id="billingAmount" class="input-field" step="0.01" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Payment Method</label>
+                        <select id="billingPaymentMethod" class="input-field" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="cash">Cash</option>
+                            <option value="Orange Money">Orange Money</option>
+                             <option value="AfriMoney">AfriMoney</option>
+                            <option value="QMoney">Qmoney</option>
+                             <option value="Card">Debit/Credit</option>
+                            <option value="check">Check</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary flex-1">Create Bill</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('billingModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
